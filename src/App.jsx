@@ -27,12 +27,18 @@ export default function App() {
       <Cabecalho onInicio={() => voltarAoCatalogo()} />
       <main className="container">
         {tela === 'catalogo' && (
-          <CatalogoPage aviso={aviso} onAviso={setAviso}
-            onNovo={() => abrirFormulario()} onEditar={abrirFormulario} />
+          <CatalogoPage
+            aviso={aviso}
+            onAviso={setAviso}
+            onNovo={() => abrirFormulario()}
+            onEditar={abrirFormulario} />
         )}
         {tela === 'formulario' && (
-          <ProdutoFormPage key={produtoId ?? 'novo'} produtoId={produtoId}
-            onSalvo={aoSalvar} onCancelar={() => voltarAoCatalogo()} />
+          <ProdutoFormPage
+            key={produtoId ?? 'novo'} 
+            produtoId={produtoId}
+            onSalvo={aoSalvar}
+            onCancelar={() => voltarAoCatalogo()} />
         )}
       </main>
     </>
